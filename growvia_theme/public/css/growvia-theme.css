@@ -1,0 +1,994 @@
+/* token-exempt-start: Growvia Digital Academy brand theme */
+
+/* ============================================================================
+   Growvia Digital Academy — Frappe LMS Theme Override
+   Target: frappe-ui@1.0.0-rc.1 (Espresso 2.0) / Frappe LMS /lms SPA
+   Loaded immediately after frontend/src/index.css (and signup-select.css).
+   Typography: Keeps Frappe LMS's native bundled InterVar font everywhere.
+   ============================================================================ */
+
+:root {
+	/* ── Growvia Reference Palette (--gv-*) ─────────────────────────────────── */
+	--gv-navy: #14205a;
+	--gv-navy-deep: #0d153e;
+	--gv-navy-soft: #1b296b;
+	--gv-midnight: #060913;
+	--gv-midnight-rail: #080c19;
+
+	--gv-green: #31c08b;
+	--gv-green-deep: #059669;
+	--gv-green-light: #34d399;
+	--gv-green-mint: #6ee7b7;
+	--gv-green-tint: #e6f7f2;
+
+	--gv-cyan: #00b4d8;
+	--gv-cyan-deep: #0284c7;
+	--gv-cyan-light: #38bdf8;
+
+	--gv-amber: #f59e0b;
+	--gv-danger: #d64545;
+
+	--gv-ink: #0f1738;
+	--gv-body: #404b69;
+	--gv-muted: #536080;
+	--gv-line: #dce4ee;
+	--gv-surface: #ffffff;
+	--gv-surface-2: #f4f8fb;
+
+	/* ── Growvia Signature Gradients ────────────────────────────────────────── */
+	--gv-grad-primary: linear-gradient(90deg, #14205a 0%, #00b4d8 52%, #059669 100%);
+	--gv-grad-dark-cta: linear-gradient(90deg, #185e4c 0%, #18697c 100%);
+	--gv-grad-accent: linear-gradient(135deg, #31c08b 0%, #00b4d8 100%);
+	--gv-grad-accent-dark: linear-gradient(135deg, #279c76 0%, #2a8fb3 100%);
+	--gv-grad-rainbow: linear-gradient(90deg, #31c08b 0%, #00b4d8 33%, #14205a 66%, #31c08b 100%);
+
+	/* ── Light Theme: Green Hover & Active Tokens ───────────────────────────── */
+	--gv-hover-green-bg: rgba(49, 192, 139, 0.14);
+	--gv-hover-green-border: rgba(5, 150, 105, 0.35);
+	--gv-hover-green-ink: #047857;
+	--gv-hover-green-icon: #059669;
+	--gv-active-green-bg: #d4f4e9;
+	--gv-active-green-border: rgba(5, 150, 105, 0.24);
+	--gv-active-green-ink: #065f46;
+
+	/* ── Light Theme: Surfaces ──────────────────────────────────────────────── */
+	--surface-base: #ffffff;
+	--surface-sidebar: #f4f8fb;
+	--surface-elevation-1: #ffffff;
+	--surface-elevation-2: #ffffff;
+	--surface-elevation-3: #ffffff;
+
+	--surface-gray-1: #f4f8fb;
+	--surface-gray-2: #ebf1f6;
+	--surface-gray-3: #dfe8f0;
+	--surface-gray-4: #cfdce8;
+	--surface-gray-5: #b8c8d8;
+	--surface-gray-6: #8e9fb5;
+	--surface-gray-7: #536080;
+	--surface-gray-8: #0d153e;
+	--surface-gray-9: #1b296b;
+	--surface-gray-10: #14205a;
+
+	--surface-alpha-base: #ffffff;
+	--surface-alpha-sidebar: #f4f8fb;
+	--surface-alpha-elevation-1: #ffffff;
+	--surface-alpha-elevation-2: #ffffff;
+	--surface-alpha-elevation-3: #ffffff;
+
+	--surface-alpha-gray-1: rgba(20, 32, 90, 0.03);
+	--surface-alpha-gray-2: rgba(20, 32, 90, 0.055);
+	--surface-alpha-gray-3: rgba(20, 32, 90, 0.09);
+	--surface-alpha-gray-4: rgba(20, 32, 90, 0.14);
+	--surface-alpha-gray-5: rgba(20, 32, 90, 0.24);
+	--surface-alpha-gray-6: rgba(20, 32, 90, 0.4);
+	--surface-alpha-gray-7: rgba(20, 32, 90, 0.58);
+	--surface-alpha-gray-8: rgba(20, 32, 90, 0.74);
+	--surface-alpha-gray-9: rgba(20, 32, 90, 0.86);
+	--surface-alpha-gray-10: rgba(20, 32, 90, 0.92);
+
+	/* ── Light Theme: Inks (Navy-Slate Hierarchy, WCAG AA Verified) ─────────── */
+	--ink-base: #ffffff;
+	--ink-gray-1: #dce4ee;
+	--ink-gray-2: #c5d1e0;
+	--ink-gray-3: #a3b2c7;
+	--ink-gray-4: #8793ad;
+	--ink-gray-5: #6b7897;
+	--ink-gray-6: #536080;
+	--ink-gray-7: #404b69;
+	--ink-gray-8: #14205a;
+	--ink-gray-9: #0f1738;
+	--ink-blue-link: #0284c7;
+
+	/* ── Light Theme: Outlines ──────────────────────────────────────────────── */
+	--outline-base: #ffffff;
+	--outline-elevation-1: #e2e8f0;
+	--outline-elevation-2: #d5dfec;
+
+	--outline-gray-1: #e6ecf2;
+	--outline-gray-2: #dce4ee;
+	--outline-gray-3: #bcc9da;
+	--outline-gray-4: #059669;
+	--outline-gray-5: #14205a;
+	--outline-gray-6: #404b69;
+	--outline-gray-7: #1b296b;
+	--outline-gray-8: #14205a;
+	--outline-gray-9: #0f1738;
+
+	--outline-alpha-base: #ffffff;
+	--outline-alpha-elevation-1: rgba(20, 32, 90, 0.09);
+	--outline-alpha-elevation-2: rgba(20, 32, 90, 0.09);
+
+	--outline-alpha-gray-1: rgba(20, 32, 90, 0.08);
+	--outline-alpha-gray-2: rgba(20, 32, 90, 0.13);
+	--outline-alpha-gray-3: rgba(20, 32, 90, 0.22);
+	--outline-alpha-gray-4: rgba(5, 150, 105, 0.72);
+	--outline-alpha-gray-5: rgba(20, 32, 90, 0.56);
+	--outline-alpha-gray-6: rgba(20, 32, 90, 0.7);
+	--outline-alpha-gray-7: rgba(20, 32, 90, 0.8);
+	--outline-alpha-gray-8: rgba(20, 32, 90, 0.88);
+	--outline-alpha-gray-9: rgba(20, 32, 90, 0.94);
+
+	/* ── Light Theme: Darker Chromatic Ramps — Green (Emerald) ──────────────── */
+	--surface-green-1: #f2fbf8;
+	--surface-green-2: #e6f7f2;
+	--surface-green-3: #c9f0e3;
+	--surface-green-4: #9ce3cc;
+	--surface-green-5: #5cd0ad;
+	--surface-green-6: #31c08b;
+	--surface-green-7: #059669;
+	--surface-green-8: #047857;
+	--surface-green-9: #065f46;
+	--surface-green-10: #064e3b;
+
+	--ink-green-1: #c9f0e3;
+	--ink-green-2: #9ce3cc;
+	--ink-green-3: #5cd0ad;
+	--ink-green-4: #31c08b;
+	--ink-green-5: #059669;
+	--ink-green-6: #059669;
+	--ink-green-7: #047857;
+	--ink-green-8: #065f46;
+	--ink-green-9: #064e3b;
+
+	--outline-green-1: #d4f4e9;
+	--outline-green-2: #b2ebd7;
+	--outline-green-3: #8ce0c5;
+	--outline-green-4: #5cd0ad;
+	--outline-green-5: #31c08b;
+	--outline-green-6: #18aa78;
+	--outline-green-7: #059669;
+	--outline-green-8: #047857;
+	--outline-green-9: #065f46;
+	--outline-green-10: #064e3b;
+
+	/* ── Light Theme: Darker Chromatic Ramps — Blue (Mapped to Cyan/Info) ───── */
+	--surface-blue-1: #f0faff;
+	--surface-blue-2: #e0f4fb;
+	--surface-blue-3: #bae8f7;
+	--surface-blue-4: #7dd8f0;
+	--surface-blue-5: #38c5e8;
+	--surface-blue-6: #00b4d8;
+	--surface-blue-7: #0284c7;
+	--surface-blue-8: #0369a1;
+	--surface-blue-9: #075985;
+	--surface-blue-10: #0c4a6e;
+
+	--ink-blue-1: #bae8f7;
+	--ink-blue-2: #7dd8f0;
+	--ink-blue-3: #38c5e8;
+	--ink-blue-4: #059669; /* Drives .form-checkbox accent in Growvia Emerald */
+	--ink-blue-5: #0284c7;
+	--ink-blue-6: #0284c7;
+	--ink-blue-7: #0369a1;
+	--ink-blue-8: #075985;
+	--ink-blue-9: #0c4a6e;
+
+	--outline-blue-1: #c8ecf8;
+	--outline-blue-2: #9ee0f4;
+	--outline-blue-3: #7dd8f0;
+	--outline-blue-4: #38c5e8;
+	--outline-blue-5: #00b4d8;
+	--outline-blue-6: #0284c7;
+	--outline-blue-7: #0369a1;
+	--outline-blue-8: #075985;
+	--outline-blue-9: #0c4a6e;
+	--outline-blue-10: #082f49;
+
+	/* ── Light Theme: Darker Chromatic Ramps — Cyan ─────────────────────────── */
+	--surface-cyan-1: #f0faff;
+	--surface-cyan-2: #e0f4fb;
+	--surface-cyan-3: #bae8f7;
+	--surface-cyan-4: #7dd8f0;
+	--surface-cyan-5: #38c5e8;
+	--surface-cyan-6: #00b4d8;
+	--surface-cyan-7: #0284c7;
+	--surface-cyan-8: #0369a1;
+	--surface-cyan-9: #075985;
+	--surface-cyan-10: #0c4a6e;
+
+	--ink-cyan-1: #bae8f7;
+	--ink-cyan-2: #7dd8f0;
+	--ink-cyan-3: #38c5e8;
+	--ink-cyan-4: #00b4d8;
+	--ink-cyan-5: #0284c7;
+	--ink-cyan-6: #0284c7;
+	--ink-cyan-7: #0369a1;
+	--ink-cyan-8: #075985;
+	--ink-cyan-9: #0c4a6e;
+
+	--outline-cyan-1: #c8ecf8;
+	--outline-cyan-2: #9ee0f4;
+	--outline-cyan-3: #7dd8f0;
+	--outline-cyan-4: #38c5e8;
+	--outline-cyan-5: #00b4d8;
+	--outline-cyan-6: #0284c7;
+	--outline-cyan-7: #0369a1;
+	--outline-cyan-8: #075985;
+	--outline-cyan-9: #0c4a6e;
+	--outline-cyan-10: #082f49;
+
+	/* ── Light Theme: Darker Chromatic Ramps — Teal (Emerald-Cyan Bridge) ──── */
+	--surface-teal-1: #f0fdfa;
+	--surface-teal-2: #dcf7f3;
+	--surface-teal-3: #b3ede6;
+	--surface-teal-4: #7eddd3;
+	--surface-teal-5: #3ec8be;
+	--surface-teal-6: #14b8a6;
+	--surface-teal-7: #0d9488;
+	--surface-teal-8: #0f766e;
+	--surface-teal-9: #115e59;
+	--surface-teal-10: #134e4a;
+
+	--ink-teal-1: #b3ede6;
+	--ink-teal-2: #7eddd3;
+	--ink-teal-3: #3ec8be;
+	--ink-teal-4: #14b8a6;
+	--ink-teal-5: #0d9488;
+	--ink-teal-6: #0f766e;
+	--ink-teal-7: #0f766e;
+	--ink-teal-8: #115e59;
+	--ink-teal-9: #134e4a;
+
+	--outline-teal-1: #c6f2ec;
+	--outline-teal-2: #99e5db;
+	--outline-teal-3: #6cd6c9;
+	--outline-teal-4: #3ec8be;
+	--outline-teal-5: #14b8a6;
+	--outline-teal-6: #0d9488;
+	--outline-teal-7: #0f766e;
+	--outline-teal-8: #115e59;
+	--outline-teal-9: #134e4a;
+	--outline-teal-10: #042f2e;
+
+	/* ── Light Theme: Darker Chromatic Ramps — Amber (Warm) ─────────────────── */
+	--surface-amber-1: #fffbeb;
+	--surface-amber-2: #fef3c7;
+	--surface-amber-3: #fde68a;
+	--surface-amber-4: #fcd34d;
+	--surface-amber-5: #fbbf24;
+	--surface-amber-6: #f59e0b;
+	--surface-amber-7: #d97706;
+	--surface-amber-8: #b45309;
+	--surface-amber-9: #92400e;
+	--surface-amber-10: #78350f;
+
+	--ink-amber-1: #fde68a;
+	--ink-amber-2: #fcd34d;
+	--ink-amber-3: #fbbf24;
+	--ink-amber-4: #f59e0b;
+	--ink-amber-5: #d97706;
+	--ink-amber-6: #d97706;
+	--ink-amber-7: #b45309;
+	--ink-amber-8: #92400e;
+	--ink-amber-9: #78350f;
+
+	--outline-amber-1: #fde68a;
+	--outline-amber-2: #fcd34d;
+	--outline-amber-3: #f9c846;
+	--outline-amber-4: #f59e0b;
+	--outline-amber-5: #d97706;
+	--outline-amber-6: #b45309;
+	--outline-amber-7: #92400e;
+	--outline-amber-8: #78350f;
+	--outline-amber-9: #451a03;
+	--outline-amber-10: #451a03;
+
+	/* ── Light Theme: Darker Chromatic Ramps — Red (Danger) ─────────────────── */
+	--surface-red-1: #fef5f5;
+	--surface-red-2: #fdecec;
+	--surface-red-3: #fbd5d5;
+	--surface-red-4: #f5b3b3;
+	--surface-red-5: #ec8181;
+	--surface-red-6: #e05252;
+	--surface-red-7: #d64545;
+	--surface-red-8: #b92d2d;
+	--surface-red-9: #991b1b;
+	--surface-red-10: #7f1d1d;
+
+	--ink-red-1: #fbd5d5;
+	--ink-red-2: #f5b3b3;
+	--ink-red-3: #ec8181;
+	--ink-red-4: #e05252;
+	--ink-red-5: #d64545;
+	--ink-red-6: #d64545;
+	--ink-red-7: #b92d2d;
+	--ink-red-8: #991b1b;
+	--ink-red-9: #7f1d1d;
+
+	--outline-red-1: #fadada;
+	--outline-red-2: #f8c6c6;
+	--outline-red-3: #f5b3b3;
+	--outline-red-4: #e05252;
+	--outline-red-5: #d64545;
+	--outline-red-6: #b92d2d;
+	--outline-red-7: #991b1b;
+	--outline-red-8: #7f1d1d;
+	--outline-red-9: #5c1212;
+	--outline-red-10: #450a0a;
+
+	/* ── Shape / Border Radii (Dense App Adaptation) ────────────────────────── */
+	--radius-3: 8px;
+	--radius-4: 10px;
+	--radius-5: 12px;
+	--radius-6: 18px;
+	--radius-7: 24px;
+	--radius-8: 28px;
+
+	/* ── Light Theme: Navy-Tinted Elevations ────────────────────────────────── */
+	--elevation-sm: 0 2px 8px rgba(20, 32, 90, 0.05), 0 1px 2px rgba(20, 32, 90, 0.04);
+	--elevation-base: 0 4px 14px rgba(20, 32, 90, 0.07), 0 1px 3px rgba(20, 32, 90, 0.05);
+	--elevation-md: 0 10px 28px rgba(20, 32, 90, 0.09), 0 2px 6px rgba(20, 32, 90, 0.05);
+	--elevation-lg: 0 14px 40px rgba(20, 32, 90, 0.11), 0 4px 10px rgba(20, 32, 90, 0.06);
+	--elevation-xl: 0 22px 54px rgba(20, 32, 90, 0.15), 0 6px 14px rgba(20, 32, 90, 0.07);
+	--elevation-2xl: 0 28px 70px rgba(20, 32, 90, 0.18), 0 8px 20px rgba(20, 32, 90, 0.08);
+
+	/* ── Light Theme: Focus Rings ───────────────────────────────────────────── */
+	--focus-outline-default: 2px solid #31c08b;
+	--focus-outline-green: 2px solid #31c08b;
+	--focus-outline-blue: 2px solid #00b4d8;
+	--focus-outline-amber: 2px solid #f59e0b;
+	--focus-outline-red: 2px solid #d64545;
+}
+
+/* ============================================================================
+   Dark Theme ([data-theme="dark"]) — Deeper Muted Midnight-Slate Palette
+   Calmer, desaturated surfaces and accents designed for comfortable reading.
+   ============================================================================ */
+
+[data-theme='dark'] {
+	/* ── Dark Theme: Green Hover & Active Tokens ────────────────────────────── */
+	--gv-hover-green-bg: rgba(43, 163, 125, 0.14);
+	--gv-hover-green-border: rgba(76, 184, 147, 0.34);
+	--gv-hover-green-ink: #78cfb0;
+	--gv-hover-green-icon: #4cb893;
+	--gv-active-green-bg: rgba(43, 163, 125, 0.2);
+	--gv-active-green-border: rgba(76, 184, 147, 0.28);
+	--gv-active-green-ink: #86d4b8;
+
+	/* ── Dark Theme: Surfaces ───────────────────────────────────────────────── */
+	--surface-sidebar: #080c19;
+	--surface-base: #0c1122;
+	--surface-elevation-1: #0f152a;
+	--surface-elevation-2: #131b34;
+	--surface-elevation-3: #182240;
+
+	--surface-gray-1: #0a0e1d;
+	--surface-gray-2: #11182e;
+	--surface-gray-3: #17203b;
+	--surface-gray-4: #1e294a;
+	--surface-gray-5: #27345a;
+	--surface-gray-6: #36456e;
+	--surface-gray-7: #4e5f87;
+	--surface-gray-8: #9aa7c0;
+	--surface-gray-9: #bac5da;
+	--surface-gray-10: #d8e0ee;
+
+	--surface-alpha-base: rgba(6, 9, 19, 0.92);
+	--surface-alpha-sidebar: rgba(8, 12, 25, 0.96);
+	--surface-alpha-elevation-1: rgba(15, 21, 42, 0.94);
+	--surface-alpha-elevation-2: rgba(19, 27, 52, 0.95);
+	--surface-alpha-elevation-3: rgba(24, 34, 64, 0.92);
+
+	--surface-alpha-gray-1: rgba(216, 224, 238, 0.035);
+	--surface-alpha-gray-2: rgba(216, 224, 238, 0.065);
+	--surface-alpha-gray-3: rgba(216, 224, 238, 0.105);
+	--surface-alpha-gray-4: rgba(216, 224, 238, 0.15);
+	--surface-alpha-gray-5: rgba(216, 224, 238, 0.22);
+	--surface-alpha-gray-6: rgba(216, 224, 238, 0.32);
+	--surface-alpha-gray-7: rgba(216, 224, 238, 0.46);
+	--surface-alpha-gray-8: rgba(216, 224, 238, 0.64);
+	--surface-alpha-gray-9: rgba(216, 224, 238, 0.78);
+	--surface-alpha-gray-10: rgba(216, 224, 238, 0.9);
+
+	/* ── Dark Theme: Softer, Glare-Free Inks (WCAG AA Verified) ─────────────── */
+	--ink-base: #060913;
+	--ink-gray-1: #161f38;
+	--ink-gray-2: #222e4f;
+	--ink-gray-3: #36446b;
+	--ink-gray-4: #51607d;
+	--ink-gray-5: #667594;
+	--ink-gray-6: #8493b0;
+	--ink-gray-7: #a8b5ce;
+	--ink-gray-8: #c6d0e3;
+	--ink-gray-9: #dfe6f2;
+	--ink-blue-link: #56b4d3;
+
+	/* ── Dark Theme: Calm Muted Outlines ────────────────────────────────────── */
+	--outline-base: #060913;
+	--outline-elevation-1: #192340;
+	--outline-elevation-2: #222f52;
+
+	--outline-gray-1: #151d36;
+	--outline-gray-2: #1c2645;
+	--outline-gray-3: #27355c;
+	--outline-gray-4: #289672;
+	--outline-gray-5: #289672;
+	--outline-gray-6: #667594;
+	--outline-gray-7: #9aa7c0;
+	--outline-gray-8: #c6d0e3;
+	--outline-gray-9: #dfe6f2;
+
+	--outline-alpha-base: #060913;
+	--outline-alpha-elevation-1: rgba(216, 224, 238, 0.09);
+	--outline-alpha-elevation-2: rgba(216, 224, 238, 0.13);
+
+	--outline-alpha-gray-1: rgba(216, 224, 238, 0.07);
+	--outline-alpha-gray-2: rgba(216, 224, 238, 0.11);
+	--outline-alpha-gray-3: rgba(216, 224, 238, 0.18);
+	--outline-alpha-gray-4: rgba(40, 150, 114, 0.65);
+	--outline-alpha-gray-5: rgba(40, 150, 114, 0.52);
+	--outline-alpha-gray-6: rgba(216, 224, 238, 0.38);
+	--outline-alpha-gray-7: rgba(216, 224, 238, 0.56);
+	--outline-alpha-gray-8: rgba(216, 224, 238, 0.72);
+	--outline-alpha-gray-9: rgba(216, 224, 238, 0.86);
+
+	/* ── Dark Theme: Muted Chromatic Ramps — Green ──────────────────────────── */
+	--surface-green-1: #08171a;
+	--surface-green-2: #0c2224;
+	--surface-green-3: #112e2f;
+	--surface-green-4: #173d3b;
+	--surface-green-5: #1d524c;
+	--surface-green-6: #21735d;
+	--surface-green-7: #258f6e;
+	--surface-green-8: #2ba37d;
+	--surface-green-9: #4cb893;
+	--surface-green-10: #78cfb0;
+
+	--ink-green-1: #112e2f;
+	--ink-green-2: #173d3b;
+	--ink-green-3: #1d524c;
+	--ink-green-4: #258f6e;
+	--ink-green-5: #3db38c;
+	--ink-green-6: #4cb893;
+	--ink-green-7: #6bc7a7;
+	--ink-green-8: #86d4b8;
+	--ink-green-9: #a8e2cd;
+
+	--outline-green-1: #0e2729;
+	--outline-green-2: #133635;
+	--outline-green-3: #184742;
+	--outline-green-4: #1f6356;
+	--outline-green-5: #258f6e;
+	--outline-green-6: #2ba37d;
+	--outline-green-7: #4cb893;
+	--outline-green-8: #6bc7a7;
+	--outline-green-9: #86d4b8;
+	--outline-green-10: #a8e2cd;
+
+	/* ── Dark Theme: Muted Chromatic Ramps — Blue (Slate-Cyan) ──────────────── */
+	--surface-blue-1: #081524;
+	--surface-blue-2: #0c1f33;
+	--surface-blue-3: #112b45;
+	--surface-blue-4: #183a5c;
+	--surface-blue-5: #1b5e85;
+	--surface-blue-6: #1e7ca3;
+	--surface-blue-7: #2d95bd;
+	--surface-blue-8: #4bb0d4;
+	--surface-blue-9: #7ec7e0;
+	--surface-blue-10: #b3dfee;
+
+	--ink-blue-1: #112b45;
+	--ink-blue-2: #183a5c;
+	--ink-blue-3: #1b5e85;
+	--ink-blue-4: #2ba37d; /* Muted emerald .form-checkbox accent */
+	--ink-blue-5: #56b4d3;
+	--ink-blue-6: #56b4d3;
+	--ink-blue-7: #7ec7e0;
+	--ink-blue-8: #9dd6ea;
+	--ink-blue-9: #c2e7f4;
+
+	--outline-blue-1: #0e243a;
+	--outline-blue-2: #143250;
+	--outline-blue-3: #1c476e;
+	--outline-blue-4: #1b5e85;
+	--outline-blue-5: #1e7ca3;
+	--outline-blue-6: #2d95bd;
+	--outline-blue-7: #4bb0d4;
+	--outline-blue-8: #7ec7e0;
+	--outline-blue-9: #a8d8ea;
+	--outline-blue-10: #d1ebf4;
+
+	/* ── Dark Theme: Muted Chromatic Ramps — Cyan ───────────────────────────── */
+	--surface-cyan-1: #081524;
+	--surface-cyan-2: #0c1f33;
+	--surface-cyan-3: #112b45;
+	--surface-cyan-4: #183a5c;
+	--surface-cyan-5: #1b5e85;
+	--surface-cyan-6: #1e7ca3;
+	--surface-cyan-7: #2d95bd;
+	--surface-cyan-8: #4bb0d4;
+	--surface-cyan-9: #7ec7e0;
+	--surface-cyan-10: #b3dfee;
+
+	--ink-cyan-1: #112b45;
+	--ink-cyan-2: #183a5c;
+	--ink-cyan-3: #1b5e85;
+	--ink-cyan-4: #2d95bd;
+	--ink-cyan-5: #56b4d3;
+	--ink-cyan-6: #56b4d3;
+	--ink-cyan-7: #7ec7e0;
+	--ink-cyan-8: #9dd6ea;
+	--ink-cyan-9: #c2e7f4;
+
+	--outline-cyan-1: #0e243a;
+	--outline-cyan-2: #143250;
+	--outline-cyan-3: #1c476e;
+	--outline-cyan-4: #1b5e85;
+	--outline-cyan-5: #1e7ca3;
+	--outline-cyan-6: #2d95bd;
+	--outline-cyan-7: #4bb0d4;
+	--outline-cyan-8: #7ec7e0;
+	--outline-cyan-9: #a8d8ea;
+	--outline-cyan-10: #d1ebf4;
+
+	/* ── Dark Theme: Muted Chromatic Ramps — Teal ───────────────────────────── */
+	--surface-teal-1: #081820;
+	--surface-teal-2: #0b222c;
+	--surface-teal-3: #10303b;
+	--surface-teal-4: #15414c;
+	--surface-teal-5: #1b5d66;
+	--surface-teal-6: #217a7d;
+	--surface-teal-7: #288f8d;
+	--surface-teal-8: #38a39a;
+	--surface-teal-9: #59bfb6;
+	--surface-teal-10: #8ad6cf;
+
+	--ink-teal-1: #10303b;
+	--ink-teal-2: #15414c;
+	--ink-teal-3: #1b5d66;
+	--ink-teal-4: #288f8d;
+	--ink-teal-5: #38a39a;
+	--ink-teal-6: #59bfb6;
+	--ink-teal-7: #75ccc4;
+	--ink-teal-8: #96dbd5;
+	--ink-teal-9: #bbeae5;
+
+	--outline-teal-1: #0c2630;
+	--outline-teal-2: #123642;
+	--outline-teal-3: #184a54;
+	--outline-teal-4: #1b5d66;
+	--outline-teal-5: #288f8d;
+	--outline-teal-6: #38a39a;
+	--outline-teal-7: #59bfb6;
+	--outline-teal-8: #8ad6cf;
+	--outline-teal-9: #b5e6e1;
+	--outline-teal-10: #d9f3f0;
+
+	/* ── Dark Theme: Muted Chromatic Ramps — Amber (Ochre) ──────────────────── */
+	--surface-amber-1: #1a140c;
+	--surface-amber-2: #241b0f;
+	--surface-amber-3: #332614;
+	--surface-amber-4: #4a371b;
+	--surface-amber-5: #785219;
+	--surface-amber-6: #b86b11;
+	--surface-amber-7: #cc841d;
+	--surface-amber-8: #d9a043;
+	--surface-amber-9: #e5b869;
+	--surface-amber-10: #efd097;
+
+	--ink-amber-1: #332614;
+	--ink-amber-2: #4a371b;
+	--ink-amber-3: #785219;
+	--ink-amber-4: #b86b11;
+	--ink-amber-5: #d9a043;
+	--ink-amber-6: #d9a043;
+	--ink-amber-7: #e5b869;
+	--ink-amber-8: #e5b869;
+	--ink-amber-9: #efd097;
+
+	--outline-amber-1: #2b2011;
+	--outline-amber-2: #3d2d16;
+	--outline-amber-3: #573f1c;
+	--outline-amber-4: #8a5916;
+	--outline-amber-5: #b86b11;
+	--outline-amber-6: #cc841d;
+	--outline-amber-7: #d9a043;
+	--outline-amber-8: #e5b869;
+	--outline-amber-9: #efd097;
+	--outline-amber-10: #f7e6c4;
+
+	/* ── Dark Theme: Muted Chromatic Ramps — Red (Crimson) ──────────────────── */
+	--surface-red-1: #1c0f16;
+	--surface-red-2: #26141d;
+	--surface-red-3: #361c28;
+	--surface-red-4: #4d2636;
+	--surface-red-5: #75313e;
+	--surface-red-6: #b53f45;
+	--surface-red-7: #c74d53;
+	--surface-red-8: #d9666b;
+	--surface-red-9: #e38e91;
+	--surface-red-10: #efb5b7;
+
+	--ink-red-1: #361c28;
+	--ink-red-2: #4d2636;
+	--ink-red-3: #75313e;
+	--ink-red-4: #c74d53;
+	--ink-red-5: #de8589;
+	--ink-red-6: #de8589;
+	--ink-red-7: #ebb0b3;
+	--ink-red-8: #ebb0b3;
+	--ink-red-9: #060913;
+
+	--outline-red-1: #2e1721;
+	--outline-red-2: #42212e;
+	--outline-red-3: #5c2a3a;
+	--outline-red-4: #b53f45;
+	--outline-red-5: #c74d53;
+	--outline-red-6: #d9666b;
+	--outline-red-7: #de8589;
+	--outline-red-8: #ebb0b3;
+	--outline-red-9: #f5d2d4;
+	--outline-red-10: #fae9ea;
+
+	/* ── Dark Theme: Deep Midnight Elevations ───────────────────────────────── */
+	--elevation-sm: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 8px rgba(1, 3, 10, 0.45);
+	--elevation-base: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 6px 18px rgba(1, 3, 10, 0.52);
+	--elevation-md: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 30px rgba(1, 3, 10, 0.58);
+	--elevation-lg: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 40px rgba(1, 3, 10, 0.64);
+	--elevation-xl: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 56px rgba(1, 3, 10, 0.68);
+	--elevation-2xl: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 32px 72px rgba(1, 3, 10, 0.72);
+
+	/* ── Dark Theme: Calm Focus Rings ───────────────────────────────────────── */
+	--focus-outline-default: 2px solid #2b9e78;
+	--focus-outline-green: 2px solid #2b9e78;
+	--focus-outline-blue: 2px solid #3c9fc2;
+	--focus-outline-amber: 2px solid #cc841d;
+	--focus-outline-red: 2px solid #c74d53;
+}
+
+/* ============================================================================
+   Canvas Separation (Cards & Sticky Headers Lift Above the Page Canvas)
+   ============================================================================ */
+
+html:not([data-theme='dark']),
+html:not([data-theme='dark']) :is(main#main-content, main#scrollContainer) {
+	background-color: var(--gv-surface-2);
+}
+
+html[data-theme='dark'],
+html[data-theme='dark'] :is(main#main-content, main#scrollContainer) {
+	background-color: var(--gv-midnight);
+}
+
+/* ============================================================================
+   Active States — Sidebar, Settings Nav, and Tab Indicator
+   ============================================================================ */
+
+[data-slot='sidebar-item'][data-state='active'],
+.bg-surface-sidebar nav button.bg-surface-elevation-3 {
+	background-color: var(--gv-active-green-bg);
+	color: var(--gv-active-green-ink);
+	box-shadow: inset 0 0 0 1px var(--gv-active-green-border);
+}
+
+[data-slot='sidebar-item'][data-state='active']
+	:is(svg, [class*='lucide-']),
+.bg-surface-sidebar nav button.bg-surface-elevation-3
+	:is(svg, [class*='lucide-']) {
+	color: var(--gv-hover-green-icon);
+}
+
+.lms-settings-nav [role='tab'][data-state='active'] {
+	background-color: var(--gv-active-green-bg);
+	color: var(--gv-active-green-ink);
+	box-shadow: inset 0 0 0 1px var(--gv-active-green-border);
+}
+
+[role='tablist'] [data-slot='tab-indicator'] {
+	background-color: var(--gv-hover-green-icon);
+}
+
+/* ============================================================================
+   Green Accent Hover — Universal Controls, Sidebar, Menus & List Items
+   ============================================================================ */
+
+/* Pointer-hover states (wrapped so mobile touch taps don't leave sticky fills). */
+@media (hover: hover) and (pointer: fine) {
+	/* Universal neutral hover surfaces across v15 & develop (buttons, sidebar links,
+	   onboarding steps, headers, tabs, menu rows, icon buttons). */
+	:is(
+			.hover\:bg-surface-gray-1,
+			.hover\:bg-surface-gray-2,
+			.hover\:bg-surface-gray-3,
+			.hover\:bg-surface-gray-4,
+			.data-\[state\=inactive\]\:hover\:bg-surface-gray-2[data-state='inactive']
+		):not(input):not(textarea):not(select):not([contenteditable='true']):not(:disabled):not([data-disabled]):not([class*='surface-red']):not([class*='ink-red']):hover,
+	[data-slot='sidebar-item'][data-state='inactive']:hover,
+	[data-slot='sidebar-header'] button:hover,
+	[data-slot='sidebar-section'] h3 button:hover,
+	.header-frame .page-crumbs :is(a, button):hover,
+	.header-frame > div > a:hover,
+	[role='tablist'] [data-slot='tab-trigger']:hover > [data-state='inactive'],
+	[role='tablist'] [role='tab'] [data-state='inactive']:hover,
+	nav[aria-label] > button:hover,
+	.lms-settings-nav [role='tab'][data-state='inactive']:hover,
+	:is(button, a).bg-transparent:not(:disabled):not([class*='ink-red']):not([class*='surface-red']):hover,
+	aside button.rounded-4:not([class*='bg-surface-']):not(:disabled):hover {
+		background-color: var(--gv-hover-green-bg);
+		color: var(--gv-hover-green-ink);
+	}
+
+	:is(
+			.hover\:bg-surface-gray-1,
+			.hover\:bg-surface-gray-2,
+			.hover\:bg-surface-gray-3,
+			.hover\:bg-surface-gray-4,
+			.data-\[state\=inactive\]\:hover\:bg-surface-gray-2[data-state='inactive']
+		):not([data-slot='list-row']):not(input):not(textarea):not(select):not([contenteditable='true']):not(:disabled):not([data-disabled]):not([class*='surface-red']):not([class*='ink-red']):hover
+		:is(svg, [class*='lucide-']),
+	[data-slot='sidebar-item'][data-state='inactive']:hover
+		:is(svg, [class*='lucide-']),
+	[data-slot='sidebar-header'] button:hover :is(svg, [class*='lucide-']),
+	[data-slot='sidebar-section'] h3 button:hover :is(svg, [class*='lucide-']),
+	.header-frame .page-crumbs :is(a, button):hover :is(svg, [class*='lucide-']),
+	.header-frame > div > a:hover :is(svg, [class*='lucide-']),
+	[role='tablist']
+		[data-slot='tab-trigger']:hover
+		> [data-state='inactive']
+		:is(svg, [class*='lucide-']),
+	[role='tablist']
+		[role='tab']
+		[data-state='inactive']:hover
+		:is(svg, [class*='lucide-']),
+	nav[aria-label] > button:hover :is(svg, [class*='lucide-']),
+	.lms-settings-nav
+		[role='tab'][data-state='inactive']:hover
+		:is(svg, [class*='lucide-']),
+	:is(button, a).bg-transparent:not(:disabled):not([class*='ink-red']):not([class*='surface-red']):hover
+		:is(svg, [class*='lucide-']),
+	aside
+		button.rounded-4:not([class*='bg-surface-']):not(:disabled):hover
+		:is(svg, [class*='lucide-']) {
+		color: var(--gv-hover-green-icon);
+	}
+
+	/* Outline gray buttons (variant="outline" theme="gray"). */
+	:is(button, a).border-outline-gray-2.hover\:border-outline-gray-3:not(:disabled):hover {
+		background-color: var(--gv-hover-green-bg);
+		border-color: var(--gv-hover-green-border);
+		color: var(--gv-hover-green-ink);
+	}
+
+	:is(button, a).border-outline-gray-2.hover\:border-outline-gray-3:not(:disabled):hover
+		:is(svg, [class*='lucide-']) {
+		color: var(--gv-hover-green-icon);
+	}
+
+	/* Interactive list & table rows (background-only tint so status badges keep semantic colors). */
+	[data-slot='list-row'][data-interactive]:hover,
+	.sm\:hover\:bg-surface-gray-1:not(:disabled):not([data-disabled]):hover,
+	[data-theme='dark']
+		.dark\:sm\:hover\:bg-surface-gray-2:not(:disabled):not([data-disabled]):hover {
+		background-color: var(--gv-hover-green-bg);
+	}
+
+	/* Pressed / active click state on subtle, ghost & outline gray buttons. */
+	:is(button, a).active\:bg-surface-gray-4:not(:disabled):active {
+		background-color: var(--gv-active-green-bg);
+		color: var(--gv-active-green-ink);
+	}
+}
+
+/* Keyboard & pointer highlighted rows in Dropdown, Select, Combobox & Command Palette. */
+.menu-content [data-slot='item']:not([data-disabled]):not([class*='surface-red']):is(:hover, :focus, [data-highlighted], [data-state='open']),
+.data-\[highlighted\]\:bg-surface-alpha-gray-2:not([data-disabled]):is(:hover, :focus, [data-highlighted], [data-state='open']),
+[data-slot='content-body'] [role='option']:not([data-disabled]):is(:hover, [data-highlighted]),
+[data-slot='item-list-row']:not([data-disabled]):not([data-state='active']):is(:hover, [data-highlighted]) {
+	background-color: var(--gv-hover-green-bg);
+	color: var(--gv-hover-green-ink);
+}
+
+.menu-content
+	[data-slot='item']:not([data-disabled]):not([class*='surface-red']):is(:hover, :focus, [data-highlighted], [data-state='open'])
+	:is(svg, [class*='lucide-']),
+.data-\[highlighted\]\:bg-surface-alpha-gray-2:not([data-disabled]):is(:hover, :focus, [data-highlighted], [data-state='open'])
+	:is(svg, [class*='lucide-']),
+[data-slot='content-body']
+	[role='option']:not([data-disabled]):is(:hover, [data-highlighted])
+	:is(svg, [class*='lucide-']),
+[data-slot='item-list-row']:not([data-disabled]):not([data-state='active']):is(:hover, [data-highlighted])
+	:is(svg, [class*='lucide-']) {
+	color: var(--gv-hover-green-icon);
+}
+
+/* Keep the text color inside nested labels aligned with green hover/highlight states. */
+.menu-content
+	[data-slot='item']:not([data-disabled]):not([class*='surface-red']):is(:hover, :focus, [data-highlighted], [data-state='open'])
+	span:not([class*='lucide-']),
+.data-\[highlighted\]\:bg-surface-alpha-gray-2:not([data-disabled]):is(:hover, :focus, [data-highlighted], [data-state='open'])
+	span:not([class*='lucide-']),
+[data-slot='content-body']
+	[role='option']:not([data-disabled]):is(:hover, [data-highlighted])
+	span:not([class*='lucide-']),
+[data-slot='item-list-row']:not([data-disabled]):not([data-state='active']):is(:hover, [data-highlighted])
+	span:not([class*='lucide-']) {
+	color: inherit;
+}
+
+/* ============================================================================
+   Pill Text Buttons & Signature Gradient Primary CTAs
+   ============================================================================ */
+
+/* Pill rounding for text buttons while keeping square icon buttons and select triggers compact. */
+:is(button, a).inline-flex.justify-center.shrink-0:not(.w-6):not(.w-7):not(.w-8):not(.w-10):not([role='combobox']):not([data-slot='trigger']) {
+	border-radius: 9999px;
+}
+
+html:not([data-theme='dark']) :is(button, a).bg-surface-gray-10:not(:disabled) {
+	background-image: var(--gv-grad-primary);
+	background-size: 130% 100%;
+	background-position: 0% 50%;
+	color: #ffffff;
+	box-shadow: 0 6px 18px rgba(49, 192, 139, 0.24);
+	transition:
+		background-position 200ms ease,
+		transform 180ms ease,
+		box-shadow 200ms ease;
+}
+
+html[data-theme='dark'] :is(button, a).bg-surface-gray-10:not(:disabled) {
+	background-image: var(--gv-grad-dark-cta);
+	background-size: 130% 100%;
+	background-position: 0% 50%;
+	color: #eef4f8;
+	font-weight: 500;
+	box-shadow: 0 4px 14px rgba(8, 36, 30, 0.45);
+	transition:
+		background-position 200ms ease,
+		transform 180ms ease,
+		box-shadow 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	html:not([data-theme='dark'])
+		:is(button, a).bg-surface-gray-10:not(:disabled):hover {
+		background-position: 100% 50%;
+		box-shadow: 0 10px 24px rgba(49, 192, 139, 0.34);
+		transform: translateY(-1px);
+	}
+
+	html[data-theme='dark']
+		:is(button, a).bg-surface-gray-10:not(:disabled):hover {
+		background-position: 100% 50%;
+		box-shadow: 0 6px 18px rgba(37, 143, 110, 0.25);
+		transform: translateY(-1px);
+	}
+}
+
+/* ============================================================================
+   Sunset Gradient Progress Meters
+   ============================================================================ */
+
+[role='progressbar'] > div.bg-surface-gray-10 {
+	background-image: var(--gv-grad-accent);
+}
+
+html[data-theme='dark'] [role='progressbar'] > div.bg-surface-gray-10 {
+	background-image: var(--gv-grad-accent-dark);
+}
+
+/* ============================================================================
+   Cards — Gentle Hover Lift & Navy Shadow
+   ============================================================================ */
+
+article.rounded-6 {
+	transition:
+		transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 200ms ease,
+		border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	article.rounded-6:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--elevation-md);
+	}
+}
+
+/* ============================================================================
+   Blurred Navy Modal Backdrop
+   ============================================================================ */
+
+.dialog-overlay {
+	background-color: rgba(13, 21, 62, 0.72);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+html[data-theme='dark'] .dialog-overlay {
+	background-color: rgba(3, 5, 13, 0.84);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+/* ============================================================================
+   Reduced Motion Guard
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+	:is(button, a).bg-surface-gray-10:not(:disabled),
+	article.rounded-6 {
+		transition: none;
+		transform: none !important;
+	}
+}
+
+/* ============================================================================
+   [OPTIONAL EXPERIMENT] Darker Navy Sidebar & Top Header in Light Mode
+   Uncomment the entire block below to compare the Light Shell with a deep
+   Growvia Navy (#0d153e) sidebar and top header bar above the #f4f8fb canvas.
+   ============================================================================ */
+/*
+html:not([data-theme='dark']) [data-slot='sidebar'] {
+	--surface-sidebar: #0c1122;
+	--surface-base: #060913;
+	--surface-elevation-1: #0f152a;
+	--surface-elevation-2: rgba(216, 224, 238, 0.08);
+	--surface-elevation-3: #182240;
+	--surface-gray-1: rgba(216, 224, 238, 0.05);
+	--surface-gray-2: rgba(216, 224, 238, 0.1);
+	--surface-gray-3: rgba(216, 224, 238, 0.15);
+	--surface-gray-4: rgba(216, 224, 238, 0.2);
+	--ink-gray-9: #dfe6f2;
+	--ink-gray-8: rgba(223, 230, 242, 0.92);
+	--ink-gray-7: rgba(223, 230, 242, 0.84);
+	--ink-gray-6: rgba(223, 230, 242, 0.72);
+	--ink-gray-5: rgba(223, 230, 242, 0.58);
+	--ink-gray-4: rgba(223, 230, 242, 0.48);
+	--outline-gray-1: rgba(216, 224, 238, 0.1);
+	--outline-gray-2: rgba(216, 224, 238, 0.16);
+	--gv-hover-green-bg: rgba(43, 163, 125, 0.16);
+	--gv-hover-green-ink: #78cfb0;
+	--gv-hover-green-icon: #4cb893;
+	--gv-active-green-bg: rgba(43, 163, 125, 0.24);
+	--gv-active-green-border: rgba(76, 184, 147, 0.34);
+	--gv-active-green-ink: #86d4b8;
+	background-color: #0c1122;
+	border-color: rgba(216, 224, 238, 0.1);
+}
+
+html:not([data-theme='dark']) [data-slot='sidebar-header'] .size-7 {
+	background-color: #ffffff;
+	padding: 2px;
+	border-radius: 9999px;
+}
+
+html:not([data-theme='dark']) .header-frame {
+	--surface-base: #0c1122;
+	--surface-gray-2: rgba(216, 224, 238, 0.1);
+	--surface-gray-3: rgba(216, 224, 238, 0.16);
+	--ink-gray-9: #dfe6f2;
+	--ink-gray-8: rgba(223, 230, 242, 0.92);
+	--ink-gray-7: rgba(223, 230, 242, 0.84);
+	--ink-gray-6: rgba(223, 230, 242, 0.72);
+	--outline-gray-1: rgba(216, 224, 238, 0.1);
+	--outline-gray-2: rgba(216, 224, 238, 0.18);
+	--gv-hover-green-bg: rgba(43, 163, 125, 0.16);
+	--gv-hover-green-ink: #78cfb0;
+	--gv-hover-green-icon: #4cb893;
+	background-color: #0c1122;
+	color: #dfe6f2;
+	border-bottom-color: rgba(216, 224, 238, 0.1);
+}
+*/
+/* token-exempt-end */

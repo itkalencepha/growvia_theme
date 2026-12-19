@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://github.com/frappe/payments.git",
+    "branch": "version-15"
+  },
+  {
+    "url": "https://github.com/frappe/lms.git",
+    "branch": "version-15"
+  },
+  {
+    "url": "https://github.com/<YOUR_GITHUB_ORG_OR_USER>/growvia_theme.git",
+    "branch": "main"
+  }
+]
