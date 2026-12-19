@@ -27,15 +27,15 @@ jobs:
           repository: frappe/frappe_docker
           path: frappe_docker
 
-      - name: Prepare APPS_JSON_BASE64
-        id: apps
+      - name: Prepare apps.json secret
         env:
           # If you switch this repo to private, create a repo secret named GH_PAT
           # (fine-grained token with Contents: read on this repo).
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
+          mkdir -p .github/tmp
           python3 - <<'PY'
-          import base64, json, os, pathlib
+          import json, os, pathlib
 
           repo = os.environ["GITHUB_REPOSITORY"]
           pat = os.environ.get("GH_PAT", "")
@@ -51,9 +51,10 @@ jobs:
               if "growvia_theme" in app.get("url", ""):
                   app["url"] = theme_url
 
-          encoded = base64.b64encode(json.dumps(apps).encode()).decode()
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"apps_json_base64={encoded}\n")
+          pathlib.Path(".github/tmp/apps.json").write_text(
+              json.dumps(apps, indent=2) + "\n",
+              encoding="utf-8",
+          )
           PY
 
       - name: Compute image tags
@@ -79,13 +80,27 @@ jobs:
         with:
           context: frappe_docker
           file: frappe_docker/images/custom/Containerfile
+          platforms: linux/amd64
           push: true
           build-args: |
             FRAPPE_PATH=https://github.com/frappe/frappe
             FRAPPE_BRANCH=${{ env.FRAPPE_BRANCH }}
-            APPS_JSON_BASE64=${{ steps.apps.outputs.apps_json_base64 }}
+            CACHE_BUST=${{ github.run_id }}-${{ github.run_attempt }}
+          secret-files: |
+            apps_json=.github/tmp/apps.json
           tags: |
             ${{ steps.meta.outputs.image }}:latest
             ${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short_sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Verify apps baked into image
+        run: |
+          docker run --rm --entrypoint sh "${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short_sha }}" -c '
+            set -e
+            ls -la /home/frappe/frappe-bench/apps
+            for app in frappe payments lms growvia_theme; do
+              test -d "/home/frappe/frappe-bench/apps/$app"
+            done
+            test -f /home/frappe/frappe-bench/assets/growvia_theme/css/growvia-theme.css
+          '

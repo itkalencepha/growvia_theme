@@ -21,7 +21,7 @@ Standalone Frappe app that applies the **Growvia Digital Academy** Light & Dark 
 cd growvia_theme
 git add .
 git commit -m "feat: initial Growvia Digital Academy theme app"
-git remote add origin https://github.com/<YOUR_GITHUB_ORG_OR_USER>/growvia_theme.git
+git remote add origin https://github.com/itkalencepha/growvia_theme.git
 git push -u origin main
 ```
 
@@ -36,8 +36,8 @@ git push -u origin main
 
 1. Push to `main` (or trigger **Build Growvia LMS Docker Image** manually in GitHub Actions to pick up upstream `frappe/lms` updates).
 2. Wait for GitHub Actions to publish:
-   - `ghcr.io/<your-owner>/growvia-lms:latest`
-   - `ghcr.io/<your-owner>/growvia-lms:sha-<commit>`
+   - `ghcr.io/itkalencepha/growvia-lms:latest`
+   - `ghcr.io/itkalencepha/growvia-lms:sha-<commit>`
 3. Update `deploy/apps.json` with your actual GitHub username/org if you run `frappe_docker` builds locally (the workflow substitutes `${{ github.repository }}` automatically).
 4. **First-time site setup on your server:**
    ```bash
@@ -57,7 +57,7 @@ If you run a long-lived Bench container or bare-metal server:
 
 **First-time install:**
 ```bash
-bench get-app --branch main https://github.com/<YOUR_GITHUB_ORG_OR_USER>/growvia_theme.git
+bench get-app --branch main https://github.com/itkalencepha/growvia_theme.git
 bench --site yourdomain.com install-app growvia_theme
 bench --site yourdomain.com clear-cache
 ```
